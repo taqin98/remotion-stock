@@ -273,7 +273,7 @@ export const RemotionRoot: React.FC = () => {
             fps: 60,
             durationInFrames: 90,
             bgMode: 'alpha' as const,
-            shapeType: 'circleExpand' as const,
+            shapeType: 'radialIris' as const,
             palette: ['#0F172A', '#2563EB', '#FFFFFF'],
           }}
         />

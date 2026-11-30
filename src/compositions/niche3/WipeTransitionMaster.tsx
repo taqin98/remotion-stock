@@ -24,7 +24,7 @@ const getLayerEnterExit = (
   frame: number,
   layerIndex: number,
   durationInFrames: number
-): { enter: number; exit: number } => {
+): { enter: number; exit: number; rawEnter: number; rawExit: number } => {
   const half = Math.floor(durationInFrames / 2); // 45 at 90 frames
   const holdStart = half - 1; // 44
   const holdEnd = half + 1; // 46
@@ -33,23 +33,29 @@ const getLayerEnterExit = (
   // Enter: all 3 layers reach 1.0 by frame 44 so frames 44..46 hold 100% coverage.
   const enterStart = layerIndex * stagger;
   const enterEnd = holdStart - (2 - layerIndex) * stagger;
-  const rawEnter = interpolate(frame, [enterStart, enterEnd], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const rawEnter = clamp01(
+    interpolate(frame, [enterStart, enterEnd], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    })
+  );
 
   // Exit: top layer (index 2) opens first, base layer (index 0) closes last.
   const reverseIdx = 2 - layerIndex;
   const exitStart = holdEnd + reverseIdx * stagger;
   const exitEnd = durationInFrames - (2 - reverseIdx) * stagger;
-  const rawExit = interpolate(frame, [exitStart, exitEnd], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const rawExit = clamp01(
+    interpolate(frame, [exitStart, exitEnd], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    })
+  );
 
   return {
-    enter: easeWipeSymmetric(clamp01(rawEnter)),
-    exit: easeWipeSymmetric(clamp01(rawExit)),
+    enter: easeWipeSymmetric(rawEnter),
+    exit: easeWipeSymmetric(rawExit),
+    rawEnter,
+    rawExit,
   };
 };
 
@@ -113,7 +119,7 @@ export const WipeTransitionMaster: React.FC<WipeTransitionProps> = ({
     const sliceCount = 5;
     const diagSpan = Math.hypot(width, height) * 1.15;
     const sliceWidth = diagSpan / sliceCount;
-    const sliceHeight = diagSpan * 1.4;
+    const sliceHeight = diagSpan * 1.05;
     const cx = width / 2;
     const cy = height / 2;
 
@@ -122,21 +128,21 @@ export const WipeTransitionMaster: React.FC<WipeTransitionProps> = ({
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
           <g transform={`translate(${cx}, ${cy}) rotate(35)`}>
             {layers.map((layerIdx) => {
-              const { enter, exit } = getLayerEnterExit(
+              const { rawEnter, rawExit } = getLayerEnterExit(
                 frame,
                 layerIdx,
                 durationInFrames
               );
-              if (enter <= 0.001 || exit >= 0.999) return null;
+              if (rawEnter <= 0.001 || rawExit >= 0.999) return null;
 
               return Array.from({ length: sliceCount }, (_, sIdx) => {
-                // Stagger slices slightly inside the layer window while guaranteeing full seal at enter=1
+                // Stagger slices slightly inside the layer window while guaranteeing full seal at rawEnter=1
                 const slicePhaseDelay = (sIdx / (sliceCount - 1)) * 0.22;
                 const localEnter = easeWipeSymmetric(
-                  clamp01((enter - slicePhaseDelay) / (1 - slicePhaseDelay))
+                  clamp01((rawEnter - slicePhaseDelay) / (1 - slicePhaseDelay))
                 );
                 const localExit = easeWipeSymmetric(
-                  clamp01((exit - slicePhaseDelay) / (1 - slicePhaseDelay))
+                  clamp01((rawExit - slicePhaseDelay) / (1 - slicePhaseDelay))
                 );
 
                 const x = -diagSpan / 2 + sIdx * sliceWidth - 2 * unit;
@@ -172,22 +178,22 @@ export const WipeTransitionMaster: React.FC<WipeTransitionProps> = ({
       <AbsoluteFill style={{ backgroundColor }}>
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
           {layers.map((layerIdx) => {
-            const { enter, exit } = getLayerEnterExit(
+            const { rawEnter, rawExit } = getLayerEnterExit(
               frame,
               layerIdx,
               durationInFrames
             );
-            if (enter <= 0.001 || exit >= 0.999) return null;
+            if (rawEnter <= 0.001 || rawExit >= 0.999) return null;
 
             return Array.from({ length: rows }, (_, r) =>
               Array.from({ length: cols }, (__, c) => {
                 const order = ((r * 3 + c * 2) % 7) / 6;
                 const delay = order * 0.25;
                 const localEnter = easeWipeSymmetric(
-                  clamp01((enter - delay) / (1 - delay))
+                  clamp01((rawEnter - delay) / (1 - delay))
                 );
                 const localExit = easeWipeSymmetric(
-                  clamp01((exit - delay) / (1 - delay))
+                  clamp01((rawExit - delay) / (1 - delay))
                 );
 
                 const coverage = clamp01(localEnter - localExit);
@@ -237,7 +243,7 @@ export const WipeTransitionMaster: React.FC<WipeTransitionProps> = ({
           if (enter <= 0.001 || exit >= 0.999) return null;
 
           const closeAmount = clamp01(enter - exit);
-          const innerR = (1 - closeAmount) * outerR - 16 * unit * closeAmount;
+          const innerR = Math.max(0, (1 - closeAmount) * outerR);
           const rotationDeg = (enter * 38 + exit * 42) * (layerIdx % 2 === 0 ? 1 : -1);
 
           return (
