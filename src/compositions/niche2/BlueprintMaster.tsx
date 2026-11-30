@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useId, useMemo } from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
 import { masterCompositionSchema } from '../../config/masterRegistry';
 import { THEMES, oklchToRgba } from '../../config/themes';
-import { easeOutSwiss, getCircularPhase } from '../../utils/loopMath';
+import { getCircularPhase } from '../../utils/loopMath';
 
 export const blueprintSchema = masterCompositionSchema.extend({
   gridSpacing: z.number().min(32).max(200).default(80),
@@ -31,6 +31,7 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
+  const scanGradId = `bp-scan-grad-${useId().replace(/:/g, '')}`;
   const activeTheme = THEMES[theme];
   const unit = Math.min(width, height) / 1080;
 
@@ -45,28 +46,51 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
   const gridData = useMemo(() => {
     const verticalMajor: number[] = [];
     const horizontalMajor: number[] = [];
-    const verticalMinor: number[] = [];
-    const horizontalMinor: number[] = [];
+    const majorSegments: string[] = [];
+    const minorSegments: string[] = [];
 
-    const maxHalfW = width / 2 + majorStep;
-    const maxHalfH = height / 2 + majorStep;
+    const maxMajorX = Math.ceil((width / 2 + majorStep) / majorStep);
+    const maxMajorY = Math.ceil((height / 2 + majorStep) / majorStep);
 
-    for (let dx = 0; dx <= maxHalfW; dx += majorStep) {
-      verticalMajor.push(cx + dx);
-      if (dx > 0) verticalMajor.push(cx - dx);
-    }
-    for (let dy = 0; dy <= maxHalfH; dy += majorStep) {
-      horizontalMajor.push(cy + dy);
-      if (dy > 0) horizontalMajor.push(cy - dy);
+    for (let stepIdx = 0; stepIdx <= maxMajorX; stepIdx += 1) {
+      const dx = stepIdx * majorStep;
+      const xPos = cx + dx;
+      verticalMajor.push(xPos);
+      majorSegments.push(`M ${xPos.toFixed(2)} 0 V ${height}`);
+      if (stepIdx > 0) {
+        const xNeg = cx - dx;
+        verticalMajor.push(xNeg);
+        majorSegments.push(`M ${xNeg.toFixed(2)} 0 V ${height}`);
+      }
     }
 
-    for (let dx = 0; dx <= maxHalfW; dx += minorStep) {
-      verticalMinor.push(cx + dx);
-      if (dx > 0) verticalMinor.push(cx - dx);
+    for (let stepIdx = 0; stepIdx <= maxMajorY; stepIdx += 1) {
+      const dy = stepIdx * majorStep;
+      const yPos = cy + dy;
+      horizontalMajor.push(yPos);
+      majorSegments.push(`M 0 ${yPos.toFixed(2)} H ${width}`);
+      if (stepIdx > 0) {
+        const yNeg = cy - dy;
+        horizontalMajor.push(yNeg);
+        majorSegments.push(`M 0 ${yNeg.toFixed(2)} H ${width}`);
+      }
     }
-    for (let dy = 0; dy <= maxHalfH; dy += minorStep) {
-      horizontalMinor.push(cy + dy);
-      if (dy > 0) horizontalMinor.push(cy - dy);
+
+    const maxMinorX = maxMajorX * 4;
+    const maxMinorY = maxMajorY * 4;
+
+    for (let stepIdx = 1; stepIdx <= maxMinorX; stepIdx += 1) {
+      if (stepIdx % 4 === 0) continue;
+      const dx = stepIdx * minorStep;
+      minorSegments.push(`M ${(cx + dx).toFixed(2)} 0 V ${height}`);
+      minorSegments.push(`M ${(cx - dx).toFixed(2)} 0 V ${height}`);
+    }
+
+    for (let stepIdx = 1; stepIdx <= maxMinorY; stepIdx += 1) {
+      if (stepIdx % 4 === 0) continue;
+      const dy = stepIdx * minorStep;
+      minorSegments.push(`M 0 ${(cy + dy).toFixed(2)} H ${width}`);
+      minorSegments.push(`M 0 ${(cy - dy).toFixed(2)} H ${width}`);
     }
 
     const intersections: Array<{ x: number; y: number; distNorm: number }> = [];
@@ -84,10 +108,8 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
     }
 
     return {
-      verticalMajor,
-      horizontalMajor,
-      verticalMinor,
-      horizontalMinor,
+      majorGridPath: majorSegments.join(' '),
+      minorGridPath: minorSegments.join(' '),
       intersections,
     };
   }, [cx, cy, height, majorStep, minorStep, width]);
@@ -110,11 +132,8 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
     activeTheme.isDark ? 0.7 : 0.65
   );
 
-  // Cyclic draw-hold-retract progression returning cleanly to 0 at loop end.
-  const drawCycle =
-    progress < 0.5
-      ? easeOutSwiss(progress * 2)
-      : 1 - easeOutSwiss((progress - 0.5) * 2);
+  // Smooth C1-continuous draw-hold-retract progression returning cleanly to 0 at loop end.
+  const drawCycle = 0.5 - 0.5 * Math.cos(theta);
   const dashOffsetA = (1 - drawCycle) * 1000;
 
   const isPortrait = height > width;
@@ -123,8 +142,8 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
 
   const compassRadiusA = Math.min(width, height) * 0.34;
   const compassRadiusB = Math.min(width, height) * 0.24;
-  const strokeMain = 1.4 * unit;
-  const strokeThin = 1.0 * unit;
+  const strokeMain = 1.6 * unit;
+  const strokeThin = 1.2 * unit;
   const markerSize = 7 * unit;
 
   const margin = 44 * unit;
@@ -132,10 +151,15 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: bgColor }}>
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        shapeRendering="geometricPrecision"
+      >
         <defs>
           <linearGradient
-            id="bp-scan-grad"
+            id={scanGradId}
             x1="0%"
             y1="0%"
             x2={isPortrait ? '0%' : '100%'}
@@ -148,24 +172,20 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
         </defs>
 
         {/* Minor subdivision grid */}
-        <g stroke={minorLineColor} strokeWidth={strokeThin * 0.75}>
-          {gridData.verticalMinor.map((x, idx) => (
-            <line key={`vm-${idx}`} x1={x} y1={0} x2={x} y2={height} />
-          ))}
-          {gridData.horizontalMinor.map((y, idx) => (
-            <line key={`hm-${idx}`} x1={0} y1={y} x2={width} y2={y} />
-          ))}
-        </g>
+        <path
+          d={gridData.minorGridPath}
+          fill="none"
+          stroke={minorLineColor}
+          strokeWidth={strokeThin * 0.8}
+        />
 
         {/* Major coordinate grid */}
-        <g stroke={majorLineColor} strokeWidth={strokeThin}>
-          {gridData.verticalMajor.map((x, idx) => (
-            <line key={`vM-${idx}`} x1={x} y1={0} x2={x} y2={height} />
-          ))}
-          {gridData.horizontalMajor.map((y, idx) => (
-            <line key={`hM-${idx}`} x1={0} y1={y} x2={width} y2={y} />
-          ))}
-        </g>
+        <path
+          d={gridData.majorGridPath}
+          fill="none"
+          stroke={majorLineColor}
+          strokeWidth={strokeThin}
+        />
 
         {/* Intersection markers */}
         <g>
@@ -266,16 +286,16 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
             width={width - margin * 2}
             height={height - margin * 2}
             pathLength={1000}
-            strokeDasharray="1000"
+            strokeDasharray="1000 1004"
             strokeDashoffset={dashOffsetA}
-            strokeOpacity={0.58}
+            strokeOpacity={drawCycle <= 0.001 ? 0 : 0.58}
           />
           <path
             d={`M ${margin + 36 * unit} ${margin + 36 * unit} L ${margin + 220 * unit} ${margin + 36 * unit} M ${width - margin - 220 * unit} ${height - margin - 36 * unit} L ${width - margin - 36 * unit} ${height - margin - 36 * unit}`}
             pathLength={1000}
-            strokeDasharray="1000"
-            strokeDashoffset={(1 - drawCycle) * 1000}
-            strokeOpacity={0.75}
+            strokeDasharray="1000 1004"
+            strokeDashoffset={dashOffsetA}
+            strokeOpacity={drawCycle <= 0.001 ? 0 : 0.75}
           />
           {Array.from({ length: tickCount + 1 }, (_, i) => {
             const x = margin + ((width - margin * 2) * i) / tickCount;
@@ -304,7 +324,7 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
                   y={scanPos - 45 * unit}
                   width={width}
                   height={90 * unit}
-                  fill="url(#bp-scan-grad)"
+                  fill={`url(#${scanGradId})`}
                 />
                 <line
                   x1={0}
@@ -322,7 +342,7 @@ export const BlueprintMaster: React.FC<BlueprintProps> = ({
                   y={0}
                   width={110 * unit}
                   height={height}
-                  fill="url(#bp-scan-grad)"
+                  fill={`url(#${scanGradId})`}
                 />
                 <line
                   x1={scanPos}

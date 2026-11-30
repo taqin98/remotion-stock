@@ -195,15 +195,15 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M06',
             variantKey: 'm06a',
-            theme: 'corporateLight',
+            theme: 'corporateLight' as const,
             width: 3840,
             height: 2160,
             fps: 30,
             durationInFrames: 450,
             gridSpacing: 80,
-            crosshairStyle: 'plus',
+            crosshairStyle: 'dot' as const,
             scanLineEnabled: true,
-            density: 'medium',
+            density: 'medium' as const,
           }}
         />
         <Composition
@@ -218,7 +218,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M07',
             variantKey: 'm07a',
-            theme: 'corporateLight',
+            theme: 'bioDigitalDark' as const,
             width: 3840,
             height: 2160,
             fps: 30,
@@ -226,7 +226,7 @@ export const RemotionRoot: React.FC = () => {
             dotGridSize: 50,
             waveAmplitude: 0.6,
             cameraTilt: 35,
-            dotShape: 'circle',
+            dotShape: 'circle' as const,
           }}
         />
         <Composition
