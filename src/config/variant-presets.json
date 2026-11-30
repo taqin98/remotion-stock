@@ -1,0 +1,87 @@
+{
+  "m01a": { "masterId": "M01", "theme": "corporateLight", "ribDensity": 18, "ribAngle": 0, "speed": 1, "zoom": 1.0, "chromaticAberration": 0.003 },
+  "m01b": { "masterId": "M01", "theme": "bioDigitalDark", "ribDensity": 42, "ribAngle": 28, "speed": 2, "zoom": 1.1, "chromaticAberration": 0.003 },
+  "m01c": { "masterId": "M01", "theme": "liquidGlassTech", "ribDensity": 10, "ribAngle": -15, "speed": 1, "zoom": 1.8, "chromaticAberration": 0.005 },
+  "m01d": { "masterId": "M01", "theme": "warmEditorial", "ribDensity": 24, "ribAngle": 90, "speed": -1, "zoom": 1.0, "chromaticAberration": 0.003 },
+
+  "m02a": { "masterId": "M02", "theme": "corporateLight", "curveCount": 2, "curvature": 0.35, "dispersion": 0.002, "axis": "horizontal" },
+  "m02b": { "masterId": "M02", "theme": "bioDigitalDark", "curveCount": 5, "curvature": 0.65, "dispersion": 0.006, "axis": "diagonal" },
+  "m02c": { "masterId": "M02", "theme": "liquidGlassTech", "curveCount": 1, "curvature": 0.85, "dispersion": 0.007, "axis": "radial" },
+  "m02d": { "masterId": "M02", "theme": "warmEditorial", "curveCount": 3, "curvature": 0.45, "dispersion": 0.003, "axis": "vertical" },
+
+  "m03a": { "masterId": "M03", "theme": "corporateLight", "blobCount": 3, "frostIntensity": 0.7, "layoutOffset": "rightFocus", "speed": 1 },
+  "m03b": { "masterId": "M03", "theme": "bioDigitalDark", "blobCount": 4, "frostIntensity": 0.85, "layoutOffset": "centerAmbient", "speed": 1 },
+  "m03c": { "masterId": "M03", "theme": "liquidGlassTech", "blobCount": 5, "frostIntensity": 0.45, "layoutOffset": "diagonalFlow", "speed": 1 },
+  "m03d": { "masterId": "M03", "theme": "warmEditorial", "blobCount": 3, "frostIntensity": 0.75, "layoutOffset": "bottomGlow", "speed": 1 },
+
+  "m04a": { "masterId": "M04", "theme": "corporateLight", "warpScale": 1.4, "iridescenceStrength": 0.35, "foldFrequency": 2.5, "contrastMode": "highKey" },
+  "m04b": { "masterId": "M04", "theme": "bioDigitalDark", "warpScale": 2.4, "iridescenceStrength": 0.7, "foldFrequency": 4.0, "contrastMode": "deepDark" },
+  "m04c": { "masterId": "M04", "theme": "liquidGlassTech", "warpScale": 1.8, "iridescenceStrength": 0.55, "foldFrequency": 3.2, "contrastMode": "vibrant" },
+  "m04d": { "masterId": "M04", "theme": "warmEditorial", "warpScale": 1.2, "iridescenceStrength": 0.4, "foldFrequency": 2.0, "contrastMode": "softWarm" },
+
+  "m05a": { "masterId": "M05", "theme": "corporateLight", "columns": 6, "rows": 4, "borderRadius": 16, "staggerDelay": 3, "copySpaceCenter": true },
+  "m05b": { "masterId": "M05", "theme": "bioDigitalDark", "columns": 8, "rows": 5, "borderRadius": 6, "staggerDelay": 2, "copySpaceCenter": false },
+  "m05c": { "masterId": "M05", "theme": "liquidGlassTech", "columns": 5, "rows": 3, "borderRadius": 24, "staggerDelay": 4, "copySpaceCenter": false },
+  "m05d": { "masterId": "M05", "theme": "warmEditorial", "columns": 4, "rows": 3, "borderRadius": 0, "staggerDelay": 3, "copySpaceCenter": true },
+
+  "m06a": { "masterId": "M06", "theme": "corporateLight", "gridSpacing": 80, "crosshairStyle": "plus", "scanLineEnabled": true, "density": "medium" },
+  "m06b": { "masterId": "M06", "theme": "bioDigitalDark", "gridSpacing": 60, "crosshairStyle": "target", "scanLineEnabled": true, "density": "high" },
+  "m06c": { "masterId": "M06", "theme": "liquidGlassTech", "gridSpacing": 72, "crosshairStyle": "cross", "scanLineEnabled": false, "density": "medium" },
+  "m06d": { "masterId": "M06", "theme": "warmEditorial", "gridSpacing": 96, "crosshairStyle": "dot", "scanLineEnabled": false, "density": "low" },
+
+  "m07a": { "masterId": "M07", "theme": "corporateLight", "dotGridSize": 50, "waveAmplitude": 0.6, "cameraTilt": 35, "dotShape": "circle" },
+  "m07b": { "masterId": "M07", "theme": "bioDigitalDark", "dotGridSize": 70, "waveAmplitude": 1.2, "cameraTilt": 48, "dotShape": "circle" },
+  "m07c": { "masterId": "M07", "theme": "liquidGlassTech", "dotGridSize": 45, "waveAmplitude": 0.8, "cameraTilt": 0, "dotShape": "square" },
+  "m07d": { "masterId": "M07", "theme": "warmEditorial", "dotGridSize": 40, "waveAmplitude": 0.5, "cameraTilt": 20, "dotShape": "circle" },
+
+  "m08a": { "masterId": "M08", "theme": "corporateLight", "pathDensity": "low", "pulseSpeed": 1, "lineThickness": 1.5, "perspectiveAngle": 30 },
+  "m08b": { "masterId": "M08", "theme": "bioDigitalDark", "pathDensity": "high", "pulseSpeed": 2, "lineThickness": 1.5, "perspectiveAngle": 30 },
+  "m08c": { "masterId": "M08", "theme": "liquidGlassTech", "pathDensity": "medium", "pulseSpeed": 1, "lineThickness": 2.5, "perspectiveAngle": 45 },
+  "m08d": { "masterId": "M08", "theme": "warmEditorial", "pathDensity": "low", "pulseSpeed": 1, "lineThickness": 1.2, "perspectiveAngle": 30 },
+
+  "m09a": { "masterId": "M09", "theme": "corporateLight", "shapeType": "circleExpand", "palette": ["#0F172A", "#2563EB", "#FFFFFF"] },
+  "m09b": { "masterId": "M09", "theme": "bioDigitalDark", "shapeType": "diagonalSlices", "palette": ["#111827", "#F97316", "#FFFFFF"] },
+  "m09c": { "masterId": "M09", "theme": "corporateLight", "shapeType": "bentoShutters", "palette": ["#FFFFFF", "#CBD5E1", "#64748B"] },
+  "m09d": { "masterId": "M09", "theme": "liquidGlassTech", "shapeType": "radialIris", "palette": ["#312E81", "#7C3AED", "#EC4899"] },
+
+  "m10a": { "masterId": "M10", "theme": "corporateLight", "style": "pillBar", "palette": ["#FFFFFF", "#1E3A8A", "#3B82F6"] },
+  "m10b": { "masterId": "M10", "theme": "bioDigitalDark", "style": "dualStrip", "palette": ["#DC2626", "#1F2937", "#FFFFFF"] },
+  "m10c": { "masterId": "M10", "theme": "bioDigitalDark", "style": "techBracket", "palette": ["#06B6D4", "#0F172A", "#E0F2FE"] },
+  "m10d": { "masterId": "M10", "theme": "warmEditorial", "style": "editorialLine", "palette": ["#D4AF37", "#FAF5EE", "#78350F"] },
+
+  "m11a": { "masterId": "M11", "theme": "bioDigitalDark", "hudStyle": "cinemaPro" },
+  "m11b": { "masterId": "M11", "theme": "bioDigitalDark", "hudStyle": "droneTelemetry" },
+  "m11c": { "masterId": "M11", "theme": "bioDigitalDark", "hudStyle": "cctvSecurity" },
+  "m11d": { "masterId": "M11", "theme": "corporateLight", "hudStyle": "minimalRec" },
+
+  "m12a": { "masterId": "M12", "theme": "corporateLight", "utilType": "linearProgress" },
+  "m12b": { "masterId": "M12", "theme": "bioDigitalDark", "utilType": "circularProgress" },
+  "m12c": { "masterId": "M12", "theme": "corporateLight", "utilType": "calloutPointer" },
+  "m12d": { "masterId": "M12", "theme": "bioDigitalDark", "utilType": "countdown10" },
+
+  "m13a": { "masterId": "M13", "theme": "corporateLight", "actionType": "subscribeBell" },
+  "m13b": { "masterId": "M13", "theme": "corporateLight", "actionType": "likeHeartPop" },
+  "m13c": { "masterId": "M13", "theme": "corporateLight", "actionType": "cursorClick" },
+  "m13d": { "masterId": "M13", "theme": "corporateLight", "actionType": "searchBar" },
+
+  "m14a": { "masterId": "M14", "theme": "warmEditorial", "causticScale": 3.5, "lightAngle": 35, "softness": 0.6, "wallTextureStrength": 0.35 },
+  "m14b": { "masterId": "M14", "theme": "corporateLight", "causticScale": 2.2, "lightAngle": 15, "softness": 0.75, "wallTextureStrength": 0.2 },
+  "m14c": { "masterId": "M14", "theme": "liquidGlassTech", "causticScale": 5.0, "lightAngle": 0, "softness": 0.35, "wallTextureStrength": 0.15 },
+  "m14d": { "masterId": "M14", "theme": "bioDigitalDark", "causticScale": 3.0, "lightAngle": -25, "softness": 0.45, "wallTextureStrength": 0.3 },
+
+  "m15a": { "masterId": "M15", "theme": "warmEditorial", "fabricColor": "#E8DFD5", "waveDensity": 2.0, "cameraAngle": "angledSoft", "sheenIntensity": 0.45 },
+  "m15b": { "masterId": "M15", "theme": "corporateLight", "fabricColor": "#F5F7FA", "waveDensity": 1.6, "cameraAngle": "topSoft", "sheenIntensity": 0.35 },
+  "m15c": { "masterId": "M15", "theme": "bioDigitalDark", "fabricColor": "#111318", "waveDensity": 2.5, "cameraAngle": "angledSoft", "sheenIntensity": 0.7 },
+  "m15d": { "masterId": "M15", "theme": "liquidGlassTech", "fabricColor": "#1E3A5F", "waveDensity": 2.2, "cameraAngle": "diagonalSoft", "sheenIntensity": 0.5 },
+
+  "m16a": { "masterId": "M16", "theme": "warmEditorial", "archShape": "roundArch", "spacing": 4.5, "fogColor": "#F7EFE5" },
+  "m16b": { "masterId": "M16", "theme": "bioDigitalDark", "archShape": "minimalRect", "spacing": 4.0, "fogColor": "#090C12" },
+  "m16c": { "masterId": "M16", "theme": "corporateLight", "archShape": "roundArch", "spacing": 5.0, "fogColor": "#FFFFFF" },
+  "m16d": { "masterId": "M16", "theme": "liquidGlassTech", "archShape": "organicRing", "spacing": 4.2, "fogColor": "#1E2952" },
+
+  "m17a": { "masterId": "M17", "theme": "warmEditorial", "orbCount": 14, "materialMode": "pearlMatte", "orbitRadius": 3.2 },
+  "m17b": { "masterId": "M17", "theme": "corporateLight", "orbCount": 12, "materialMode": "frostedGlass", "orbitRadius": 3.0 },
+  "m17c": { "masterId": "M17", "theme": "liquidGlassTech", "orbCount": 16, "materialMode": "frostedGlass", "orbitRadius": 3.6 },
+  "m17d": { "masterId": "M17", "theme": "bioDigitalDark", "orbCount": 15, "materialMode": "darkChrome", "orbitRadius": 3.4 }
+}
+
