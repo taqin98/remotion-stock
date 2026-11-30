@@ -99,7 +99,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M02',
             variantKey: 'm02a',
-            theme: 'corporateLight' as const,
+            theme: 'liquidGlassTech' as const,
             width: 3840,
             height: 2160,
             fps: 30,
@@ -107,7 +107,7 @@ export const RemotionRoot: React.FC = () => {
             curveCount: 2,
             curvature: 0.35,
             dispersion: 0.002,
-            axis: 'horizontal' as const,
+            axis: 'radial' as const,
           }}
         />
         <Composition
@@ -122,7 +122,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M03',
             variantKey: 'm03a',
-            theme: 'bioDigitalDark' as const,
+            theme: 'corporateLight' as const,
             width: 3840,
             height: 2160,
             fps: 30,
@@ -145,7 +145,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M04',
             variantKey: 'm04a',
-            theme: 'corporateLight' as const,
+            theme: 'warmEditorial' as const,
             width: 3840,
             height: 2160,
             fps: 30,
@@ -241,12 +241,12 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M08',
             variantKey: 'm08a',
-            theme: 'corporateLight',
+            theme: 'bioDigitalDark' as const,
             width: 3840,
             height: 2160,
             fps: 30,
             durationInFrames: 450,
-            pathDensity: 'low',
+            pathDensity: 'low' as const,
             pulseSpeed: 1,
             lineThickness: 1.5,
             perspectiveAngle: 30,
@@ -267,13 +267,13 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M09',
             variantKey: 'm09a',
-            theme: 'corporateLight',
+            theme: 'corporateLight' as const,
             width: 3840,
             height: 2160,
             fps: 60,
             durationInFrames: 90,
-            bgMode: 'alpha',
-            shapeType: 'circleExpand',
+            bgMode: 'alpha' as const,
+            shapeType: 'circleExpand' as const,
             palette: ['#0F172A', '#2563EB', '#FFFFFF'],
           }}
         />
@@ -289,13 +289,13 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M10',
             variantKey: 'm10a',
-            theme: 'corporateLight',
+            theme: 'liquidGlassTech' as const,
             width: 3840,
             height: 2160,
             fps: 30,
             durationInFrames: 240,
-            bgMode: 'alpha',
-            style: 'pillBar',
+            bgMode: 'alpha' as const,
+            style: 'pillBar' as const,
             palette: ['#FFFFFF', '#1E3A8A', '#3B82F6'],
           }}
         />
@@ -311,13 +311,13 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M11',
             variantKey: 'm11a',
-            theme: 'bioDigitalDark',
+            theme: 'bioDigitalDark' as const,
             width: 3840,
             height: 2160,
             fps: 30,
             durationInFrames: 450,
-            bgMode: 'alpha',
-            hudStyle: 'cinemaPro',
+            bgMode: 'alpha' as const,
+            hudStyle: 'cinemaPro' as const,
           }}
         />
         <Composition
@@ -332,13 +332,13 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M12',
             variantKey: 'm12a',
-            theme: 'corporateLight',
+            theme: 'liquidGlassTech' as const,
             width: 3840,
             height: 2160,
             fps: 30,
             durationInFrames: 300,
-            bgMode: 'alpha',
-            utilType: 'linearProgress',
+            bgMode: 'alpha' as const,
+            utilType: 'linearProgress' as const,
           }}
         />
         <Composition
@@ -353,13 +353,13 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M13',
             variantKey: 'm13a',
-            theme: 'corporateLight',
+            theme: 'corporateLight' as const,
             width: 3840,
             height: 2160,
             fps: 30,
             durationInFrames: 180,
-            bgMode: 'alpha',
-            actionType: 'subscribeBell',
+            bgMode: 'alpha' as const,
+            actionType: 'subscribeBell' as const,
           }}
         />
       </Folder>

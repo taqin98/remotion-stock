@@ -70,7 +70,7 @@ vec2 computePrismCoords(vec2 p) {
   float dist = length(delta);
   float angle = atan(delta.y, delta.x + 0.00001);
   float lensProfile = dist * (1.0 + uCurvature * 0.45 * cos(angle * 2.0 - uTheta));
-  return vec2(angle * 0.35, lensProfile - 0.35);
+  return vec2(angle, lensProfile - 0.35);
 }
 
 vec3 samplePrismBackdrop(vec2 samplePos, float phaseTheta) {
@@ -107,9 +107,14 @@ void main() {
     }
 
     float normIdx = (fi + 0.5) / max(uCurveCount, 1.0);
+    float radialRadius = max(prismCoord.y + 0.35, 0.0);
+    float angularWave = uAxisMode >= 2.5
+      ? cos(uTheta * 2.0 + prismCoord.x * 2.0) * smoothstep(0.0, 0.12, radialRadius)
+      : cos(uTheta * 2.0 + prismCoord.x * 1.8);
+
     float centerY = (normIdx - 0.5) * 0.85
       + 0.085 * sin(uTheta + fi * 1.45)
-      + 0.04 * cos(uTheta * 2.0 + prismCoord.x * 1.8);
+      + 0.04 * angularWave;
 
     float bandWidth = mix(0.26, 0.11, clamp((uCurveCount - 1.0) / 5.0, 0.0, 1.0));
     float distToCrest = (prismCoord.y - centerY) / bandWidth;
