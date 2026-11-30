@@ -38,6 +38,11 @@ export const easeOutExpo = (t: number): number => {
 
 export const easeOutSwiss = Easing.bezier(0.16, 1, 0.3, 1);
 
+export const easeWipeSymmetric = Easing.bezier(0.83, 0, 0.17, 1);
+
+export const getOverlayBackground = (bgMode?: BgMode): string =>
+  bgMode === 'greenScreen' ? CHROMA_GREEN_HEX : 'transparent';
+
 export const easeInOutQuint = (t: number): number => {
   const clamped = Math.min(1, Math.max(0, t));
   return clamped < 0.5

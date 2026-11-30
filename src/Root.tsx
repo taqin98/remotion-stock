@@ -29,6 +29,18 @@ import {
   dotMatrixSchema,
   isoLinesSchema,
 } from './compositions/niche2';
+import {
+  LowerThirdMaster,
+  SocialIconsMaster,
+  UiUtilityMaster,
+  ViewfinderMaster,
+  WipeTransitionMaster,
+  lowerThirdSchema,
+  socialIconsSchema,
+  uiUtilitySchema,
+  viewfinderSchema,
+  wipeTransitionSchema,
+} from './compositions/niche3';
 
 interface CompositionBinding {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -45,6 +57,11 @@ const MASTER_BINDINGS: Record<string, CompositionBinding> = {
   M06: { component: BlueprintMaster, schema: blueprintSchema },
   M07: { component: DotMatrixMaster, schema: dotMatrixSchema },
   M08: { component: IsoLinesMaster, schema: isoLinesSchema },
+  M09: { component: WipeTransitionMaster, schema: wipeTransitionSchema },
+  M10: { component: LowerThirdMaster, schema: lowerThirdSchema },
+  M11: { component: ViewfinderMaster, schema: viewfinderSchema },
+  M12: { component: UiUtilityMaster, schema: uiUtilitySchema },
+  M13: { component: SocialIconsMaster, schema: socialIconsSchema },
 };
 
 const NICHES: NicheId[] = [1, 2, 3, 4];
