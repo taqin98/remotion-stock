@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +10,17 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const CLIPS_JSON_PATH = path.join(ROOT_DIR, 'src/data/clips-metadata.json');
 const ENTRY_POINT = path.join(ROOT_DIR, 'src/index.ts');
 const DEFAULT_OUT_DIR = path.join(ROOT_DIR, 'dist/renders');
+
+const HOST_ARCH = os.arch();
+const IS_APPLE_SILICON = HOST_ARCH === 'arm64';
+
+const getDefaultConcurrency = () => {
+  if (IS_APPLE_SILICON) {
+    const cpuCount = os.cpus().length || 8;
+    return Math.min(6, Math.max(4, Math.floor(cpuCount / 2)));
+  }
+  return 1;
+};
 
 const resolveBrowserExecutable = (cliValue) =>
   cliValue || process.env.REMOTION_BROWSER_EXECUTABLE || null;
@@ -23,7 +35,8 @@ const parseCliArgs = (argv) => {
     clips: null,
     limit: null,
     scale: 1,
-    concurrency: 1,
+    concurrency: getDefaultConcurrency(),
+    concurrencySource: 'auto',
     gl: 'angle',
     outDir: DEFAULT_OUT_DIR,
     skipExisting: false,
@@ -53,6 +66,7 @@ const parseCliArgs = (argv) => {
       options.scale = Number(arg.slice('--scale='.length));
     } else if (arg.startsWith('--concurrency=')) {
       options.concurrency = Number(arg.slice('--concurrency='.length));
+      options.concurrencySource = 'cli';
     } else if (arg.startsWith('--gl=')) {
       options.gl = arg.slice('--gl='.length);
     } else if (arg.startsWith('--out-dir=')) {
@@ -123,6 +137,9 @@ const run = async () => {
   const proresAlphaCount = jobs.filter((j) => j.codec === 'prores').length;
   const greenScreenCount = jobs.filter((j) => j.filename.endsWith('_gs.mp4')).length;
 
+  console.log(
+    `Host: ${os.platform()}-${HOST_ARCH} (${IS_APPLE_SILICON ? 'Apple Silicon' : 'Intel/x64'}) | Concurrency: ${options.concurrency} (${options.concurrencySource}) | GL: ${options.gl}`
+  );
   console.log(
     `BATCH_MATRIX selected ${jobs.length} clip(s) | H.264 loops: ${h264LoopCount} | ProRes 4444 Alpha: ${proresAlphaCount} | Green Screen H.264: ${greenScreenCount}`
   );
@@ -238,6 +255,8 @@ const run = async () => {
       codec: job.codec,
       pixelFormat: job.pixelFormat,
       scale: options.scale,
+      hostArch: HOST_ARCH,
+      concurrency: options.concurrency,
       elapsedMs,
       outputLocation,
       status: 'rendered',

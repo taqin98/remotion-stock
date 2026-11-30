@@ -19,6 +19,16 @@ import {
   holoSilkSchema,
   ribbedGlassSchema,
 } from './compositions/niche1';
+import {
+  BentoGridMaster,
+  BlueprintMaster,
+  DotMatrixMaster,
+  IsoLinesMaster,
+  bentoGridSchema,
+  blueprintSchema,
+  dotMatrixSchema,
+  isoLinesSchema,
+} from './compositions/niche2';
 
 interface CompositionBinding {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -31,6 +41,10 @@ const MASTER_BINDINGS: Record<string, CompositionBinding> = {
   M02: { component: CurvedPrismMaster, schema: curvedPrismSchema },
   M03: { component: FrostedBlobsMaster, schema: frostedBlobsSchema },
   M04: { component: HoloSilkMaster, schema: holoSilkSchema },
+  M05: { component: BentoGridMaster, schema: bentoGridSchema },
+  M06: { component: BlueprintMaster, schema: blueprintSchema },
+  M07: { component: DotMatrixMaster, schema: dotMatrixSchema },
+  M08: { component: IsoLinesMaster, schema: isoLinesSchema },
 };
 
 const NICHES: NicheId[] = [1, 2, 3, 4];

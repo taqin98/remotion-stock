@@ -78,6 +78,17 @@ export const linearRgbToHex = (rgb: LinearRgbTuple): string => {
 export const oklchToHex = (color: OklchColor): string =>
   linearRgbToHex(oklchToLinearRgb(color));
 
+export const oklchToRgba = (color: OklchColor, alpha = 1): string => {
+  const linear = oklchToLinearRgb(color);
+  const r = Math.round(linearChannelToSrgb(linear[0]) * 255);
+  const g = Math.round(linearChannelToSrgb(linear[1]) * 255);
+  const b = Math.round(linearChannelToSrgb(linear[2]) * 255);
+  const clampedAlpha = clamp01(alpha);
+  return clampedAlpha < 1
+    ? `rgba(${r}, ${g}, ${b}, ${clampedAlpha.toFixed(3)})`
+    : `rgb(${r}, ${g}, ${b})`;
+};
+
 export const oklchToCss = (color: OklchColor, alpha = 1): string => {
   const lPercent = (color.l * 100).toFixed(2);
   const cVal = color.c.toFixed(4);

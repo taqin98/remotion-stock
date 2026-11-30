@@ -1,3 +1,4 @@
+import { Easing } from 'remotion';
 import { z } from 'zod';
 
 export const CHROMA_GREEN_HEX = '#00FF00';
@@ -34,6 +35,8 @@ export const easeOutExpo = (t: number): number => {
   const clamped = Math.min(1, Math.max(0, t));
   return clamped === 1 ? 1 : 1 - Math.pow(2, -10 * clamped);
 };
+
+export const easeOutSwiss = Easing.bezier(0.16, 1, 0.3, 1);
 
 export const easeInOutQuint = (t: number): number => {
   const clamped = Math.min(1, Math.max(0, t));
