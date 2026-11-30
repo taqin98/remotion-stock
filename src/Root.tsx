@@ -171,7 +171,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M05',
             variantKey: 'm05a',
-            theme: 'corporateLight',
+            theme: 'corporateLight' as const,
             width: 3840,
             height: 2160,
             fps: 30,
@@ -246,7 +246,7 @@ export const RemotionRoot: React.FC = () => {
             height: 2160,
             fps: 30,
             durationInFrames: 450,
-            pathDensity: 'low' as const,
+            pathDensity: 'high' as const,
             pulseSpeed: 1,
             lineThickness: 1.5,
             perspectiveAngle: 30,
@@ -359,7 +359,7 @@ export const RemotionRoot: React.FC = () => {
             fps: 30,
             durationInFrames: 180,
             bgMode: 'alpha' as const,
-            actionType: 'subscribeBell' as const,
+            actionType: 'searchBar' as const,
           }}
         />
       </Folder>

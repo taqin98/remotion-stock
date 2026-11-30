@@ -246,81 +246,81 @@ export const IsoLinesMaster: React.FC<IsoLinesProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: bgColor }}>
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
-        {/* Base isometric circuit traces */}
-        <g fill="none" stroke={baseLineColor} strokeWidth={strokeW} strokeLinecap="round">
-          {paths.map((item) => (
-            <path key={`base-${item.id}`} d={item.d} />
-          ))}
-        </g>
-
-        {/* Soft ambient pulse halo */}
-        <g fill="none" stroke={glowTint} strokeWidth={strokeW * 3.2} strokeLinecap="round">
-          {paths.map((item) => {
-            if (!item.hasPulse) return null;
-            const dashOffset =
-              -((progress * pulseSpeed + item.pulseOffset) % 1) * 1000;
-            return (
-              <path
-                key={`glow-${item.id}`}
-                d={item.d}
-                pathLength={1000}
-                strokeDasharray={`${item.pulseLength} ${1000 - item.pulseLength}`}
-                strokeDashoffset={dashOffset}
-              />
-            );
-          })}
-        </g>
-
-        {/* Crisp animated data packet cores */}
-        <g fill="none" strokeWidth={strokeW * 1.35} strokeLinecap="round">
-          {paths.map((item) => {
-            if (!item.hasPulse) return null;
-            const dashOffset =
-              -((progress * pulseSpeed + item.pulseOffset) % 1) * 1000;
-            return (
-              <path
-                key={`pulse-${item.id}`}
-                d={item.d}
-                pathLength={1000}
-                stroke={
-                  item.isSecondaryColor ? secondaryPulseColor : primaryPulseColor
-                }
-                strokeDasharray={`${item.pulseLength * 0.65} ${1000 - item.pulseLength * 0.65}`}
-                strokeDashoffset={dashOffset}
-              />
-            );
-          })}
-        </g>
-
-        {/* Terminal circuit nodes (for isometric traces) */}
-        {perspectiveAngle < 42 && (
-          <g>
+        <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+          {/* Base isometric circuit traces */}
+          <g fill="none" stroke={baseLineColor} strokeWidth={strokeW} strokeLinecap="round">
             {paths.map((item) => (
-              <g key={`nodes-${item.id}`}>
-                <circle
-                  cx={item.startX}
-                  cy={item.startY}
-                  r={nodeRadius}
-                  fill={bgColor}
-                  stroke={baseLineColor}
-                  strokeWidth={strokeW * 0.9}
-                />
-                <circle
-                  cx={item.endX}
-                  cy={item.endY}
-                  r={nodeRadius * 0.72}
-                  fill={
-                    item.isSecondaryColor ? secondaryPulseColor : primaryPulseColor
-                  }
-                  fillOpacity={0.7}
-                />
-              </g>
+              <path key={`base-${item.id}`} d={item.d} />
             ))}
           </g>
-        )}
-      </svg>
-    </AbsoluteFill>
+      
+          {/* Soft ambient pulse halo */}
+          <g fill="none" stroke={glowTint} strokeWidth={strokeW * 3.2} strokeLinecap="round">
+            {paths.map((item) => {
+              if (!item.hasPulse) return null;
+              const dashOffset =
+                -((progress * pulseSpeed + item.pulseOffset) % 1) * 1000;
+              return (
+                <path
+                  key={`glow-${item.id}`}
+                  d={item.d}
+                  pathLength={1000}
+                  strokeDasharray={`${item.pulseLength} ${1000 - item.pulseLength}`}
+                  strokeDashoffset={dashOffset}
+                />
+              );
+            })}
+          </g>
+      
+          {/* Crisp animated data packet cores */}
+          <g fill="none" strokeWidth={strokeW * 1.35} strokeLinecap="round">
+            {paths.map((item) => {
+              if (!item.hasPulse) return null;
+              const dashOffset =
+                -((progress * pulseSpeed + item.pulseOffset) % 1) * 1000;
+              return (
+                <path
+                  key={`pulse-${item.id}`}
+                  d={item.d}
+                  pathLength={1000}
+                  stroke={
+                    item.isSecondaryColor ? secondaryPulseColor : primaryPulseColor
+                  }
+                  strokeDasharray={`${item.pulseLength * 0.65} ${1000 - item.pulseLength * 0.65}`}
+                  strokeDashoffset={dashOffset}
+                />
+              );
+            })}
+          </g>
+      
+          {/* Terminal circuit nodes (for isometric traces) */}
+          {perspectiveAngle < 42 && (
+            <g>
+              {paths.map((item) => (
+                <g key={`nodes-${item.id}`}>
+                  <circle
+                    cx={item.startX}
+                    cy={item.startY}
+                    r={nodeRadius}
+                    fill={bgColor}
+                    stroke={baseLineColor}
+                    strokeWidth={strokeW * 0.9}
+                  />
+                  <circle
+                    cx={item.endX}
+                    cy={item.endY}
+                    r={nodeRadius * 0.72}
+                    fill={
+                      item.isSecondaryColor ? secondaryPulseColor : primaryPulseColor
+                    }
+                    fillOpacity={0.7}
+                  />
+                </g>
+              ))}
+            </g>
+          )}
+        </svg>
+      </AbsoluteFill>
   );
 };
 
