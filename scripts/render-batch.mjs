@@ -13,15 +13,18 @@ const DEFAULT_OUT_DIR = path.join(ROOT_DIR, 'dist/renders');
 const resolveBrowserExecutable = (cliValue) =>
   cliValue || process.env.REMOTION_BROWSER_EXECUTABLE || null;
 
+const toEvenInt = (value) => Math.max(2, Math.round(value / 2) * 2);
+
 const parseCliArgs = (argv) => {
   const options = {
     dryRun: false,
     niche: null,
     master: null,
-    clip: null,
+    clips: null,
     limit: null,
     scale: 1,
-    concurrency: null,
+    concurrency: 1,
+    gl: 'angle',
     outDir: DEFAULT_OUT_DIR,
     skipExisting: false,
     browserExecutable: null,
@@ -37,13 +40,21 @@ const parseCliArgs = (argv) => {
     } else if (arg.startsWith('--master=')) {
       options.master = arg.slice('--master='.length).toUpperCase();
     } else if (arg.startsWith('--clip=')) {
-      options.clip = arg.slice('--clip='.length);
+      options.clips = new Set(
+        arg
+          .slice('--clip='.length)
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean)
+      );
     } else if (arg.startsWith('--limit=')) {
       options.limit = Number(arg.slice('--limit='.length));
     } else if (arg.startsWith('--scale=')) {
       options.scale = Number(arg.slice('--scale='.length));
     } else if (arg.startsWith('--concurrency=')) {
       options.concurrency = Number(arg.slice('--concurrency='.length));
+    } else if (arg.startsWith('--gl=')) {
+      options.gl = arg.slice('--gl='.length);
     } else if (arg.startsWith('--out-dir=')) {
       options.outDir = path.resolve(ROOT_DIR, arg.slice('--out-dir='.length));
     } else if (arg.startsWith('--browser-executable=')) {
@@ -84,8 +95,8 @@ const filterJobs = (matrix, options) => {
   if (options.master !== null) {
     jobs = jobs.filter((job) => job.masterId === options.master);
   }
-  if (options.clip !== null) {
-    jobs = jobs.filter((job) => job.filename === options.clip);
+  if (options.clips !== null) {
+    jobs = jobs.filter((job) => options.clips.has(job.filename));
   }
   if (options.limit !== null && options.limit > 0) {
     jobs = jobs.slice(0, options.limit);
@@ -162,29 +173,54 @@ const run = async () => {
       continue;
     }
 
+    const effectiveInputProps =
+      options.scale !== 1
+        ? {
+            ...job.inputProps,
+            width: toEvenInt(job.width * options.scale),
+            height: toEvenInt(job.height * options.scale),
+          }
+        : job.inputProps;
+
     const clipStartMs = Date.now();
     console.log(
-      `[${index + 1}/${jobs.length}] Rendering ${job.filename} (${job.compositionId}, scale=${options.scale})...`
+      `[${index + 1}/${jobs.length}] Rendering ${job.filename} (${job.compositionId}, ${effectiveInputProps.width}x${effectiveInputProps.height}, concurrency=${options.concurrency})...`
     );
+
+    const chromiumOptions = options.gl ? { gl: options.gl } : undefined;
 
     const composition = await selectComposition({
       serveUrl,
       id: job.compositionId,
-      inputProps: job.inputProps,
+      inputProps: effectiveInputProps,
+      ...(chromiumOptions ? { chromiumOptions } : {}),
       ...(browserExecutable ? { browserExecutable } : {}),
     });
 
     const isProres = job.codec === 'prores';
+    let lastMilestone = 0;
+
     await renderMedia({
       composition,
       serveUrl,
       codec: job.codec,
       outputLocation,
-      inputProps: job.inputProps,
-      scale: options.scale,
+      inputProps: effectiveInputProps,
+      scale: 1,
       pixelFormat: job.pixelFormat,
       imageFormat: job.imageFormat,
-      ...(options.concurrency ? { concurrency: options.concurrency } : {}),
+      concurrency: options.concurrency,
+      onProgress: ({ renderedFrames }) => {
+        const pct = Math.floor((renderedFrames / job.durationInFrames) * 100);
+        const milestone = Math.floor(pct / 25) * 25;
+        if (milestone > lastMilestone && milestone > 0) {
+          lastMilestone = milestone;
+          console.log(
+            `  [${job.filename}] ${milestone}% (${renderedFrames}/${job.durationInFrames}f)`
+          );
+        }
+      },
+      ...(chromiumOptions ? { chromiumOptions } : {}),
       ...(browserExecutable ? { browserExecutable } : {}),
       ...(isProres
         ? { proResProfile: job.proresProfile }

@@ -1,14 +1,37 @@
 import React from 'react';
 import { Composition, Folder } from 'remotion';
+import { AnyZodObject } from 'zod';
 import {
   MASTER_REGISTRY,
-  MasterCompositionProps,
   NICHE_FOLDERS,
   NicheId,
   getMasterDefaultProps,
   masterCompositionSchema,
 } from './config/masterRegistry';
 import { MasterScaffold } from './compositions/MasterScaffold';
+import {
+  CurvedPrismMaster,
+  FrostedBlobsMaster,
+  HoloSilkMaster,
+  RibbedGlassMaster,
+  curvedPrismSchema,
+  frostedBlobsSchema,
+  holoSilkSchema,
+  ribbedGlassSchema,
+} from './compositions/niche1';
+
+interface CompositionBinding {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  component: React.ComponentType<any>;
+  schema: AnyZodObject;
+}
+
+const MASTER_BINDINGS: Record<string, CompositionBinding> = {
+  M01: { component: RibbedGlassMaster, schema: ribbedGlassSchema },
+  M02: { component: CurvedPrismMaster, schema: curvedPrismSchema },
+  M03: { component: FrostedBlobsMaster, schema: frostedBlobsSchema },
+  M04: { component: HoloSilkMaster, schema: holoSilkSchema },
+};
 
 const NICHES: NicheId[] = [1, 2, 3, 4];
 
@@ -19,29 +42,39 @@ export const RemotionRoot: React.FC = () => {
         const masters = MASTER_REGISTRY.filter((item) => item.niche === niche);
         return (
           <Folder key={niche} name={NICHE_FOLDERS[niche]}>
-            {masters.map((master) => (
-              <Composition
-                key={master.compositionId}
-                id={master.compositionId}
-                component={MasterScaffold}
-                schema={masterCompositionSchema}
-                width={master.defaultWidth}
-                height={master.defaultHeight}
-                fps={master.defaultFps}
-                durationInFrames={master.defaultDurationInFrames}
-                defaultProps={getMasterDefaultProps(master)}
-                calculateMetadata={({ props }: { props: MasterCompositionProps }) => ({
-                  width: props.width,
-                  height: props.height,
-                  fps: props.fps,
-                  durationInFrames: props.durationInFrames,
-                })}
-              />
-            ))}
+            {masters.map((master) => {
+              const binding = MASTER_BINDINGS[master.masterId] ?? {
+                component: MasterScaffold,
+                schema: masterCompositionSchema,
+              };
+
+              return (
+                <Composition
+                  key={master.compositionId}
+                  id={master.compositionId}
+                  component={binding.component}
+                  schema={binding.schema}
+                  width={master.defaultWidth}
+                  height={master.defaultHeight}
+                  fps={master.defaultFps}
+                  durationInFrames={master.defaultDurationInFrames}
+                  defaultProps={getMasterDefaultProps(master)}
+                  calculateMetadata={({
+                    props,
+                  }: {
+                    props: Record<string, unknown>;
+                  }) => ({
+                    width: Number(props.width),
+                    height: Number(props.height),
+                    fps: Number(props.fps),
+                    durationInFrames: Number(props.durationInFrames),
+                  })}
+                />
+              );
+            })}
           </Folder>
         );
       })}
     </>
   );
 };
-
