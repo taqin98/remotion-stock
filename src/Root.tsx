@@ -377,7 +377,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M14',
             variantKey: 'm14a',
-            theme: 'liquidGlassTech' as const,
+            theme: 'warmEditorial' as const,
             width: 2160,
             height: 3840,
             fps: 30,
@@ -400,14 +400,14 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M15',
             variantKey: 'm15a',
-            theme: 'warmEditorial',
+            theme: 'corporateLight' as const,
             width: 2160,
             height: 3840,
             fps: 30,
             durationInFrames: 450,
             fabricColor: '#E8DFD5',
             waveDensity: 2,
-            cameraAngle: 'angledSoft',
+            cameraAngle: 'angledSoft' as const,
             sheenIntensity: 0.45,
           }}
         />
@@ -445,13 +445,13 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             masterId: 'M17',
             variantKey: 'm17a',
-            theme: 'warmEditorial',
+            theme: 'warmEditorial' as const,
             width: 2160,
             height: 3840,
             fps: 30,
             durationInFrames: 450,
             orbCount: 14,
-            materialMode: 'pearlMatte',
+            materialMode: 'pearlMatte' as const,
             orbitRadius: 3.2,
           }}
         />
