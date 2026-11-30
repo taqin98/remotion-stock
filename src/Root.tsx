@@ -6,9 +6,7 @@ import {
   NICHE_FOLDERS,
   NicheId,
   getMasterDefaultProps,
-  masterCompositionSchema,
 } from './config/masterRegistry';
-import { MasterScaffold } from './compositions/MasterScaffold';
 import {
   CurvedPrismMaster,
   FrostedBlobsMaster,
@@ -41,6 +39,16 @@ import {
   viewfinderSchema,
   wipeTransitionSchema,
 } from './compositions/niche3';
+import {
+  ArchPortalMaster,
+  CausticsMaster,
+  GlassOrbsMaster,
+  SilkWavesMaster,
+  archPortalSchema,
+  causticsSchema,
+  glassOrbsSchema,
+  silkWavesSchema,
+} from './compositions/niche4';
 
 interface CompositionBinding {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -62,6 +70,10 @@ const MASTER_BINDINGS: Record<string, CompositionBinding> = {
   M11: { component: ViewfinderMaster, schema: viewfinderSchema },
   M12: { component: UiUtilityMaster, schema: uiUtilitySchema },
   M13: { component: SocialIconsMaster, schema: socialIconsSchema },
+  M14: { component: CausticsMaster, schema: causticsSchema },
+  M15: { component: SilkWavesMaster, schema: silkWavesSchema },
+  M16: { component: ArchPortalMaster, schema: archPortalSchema },
+  M17: { component: GlassOrbsMaster, schema: glassOrbsSchema },
 };
 
 const NICHES: NicheId[] = [1, 2, 3, 4];
@@ -74,10 +86,12 @@ export const RemotionRoot: React.FC = () => {
         return (
           <Folder key={niche} name={NICHE_FOLDERS[niche]}>
             {masters.map((master) => {
-              const binding = MASTER_BINDINGS[master.masterId] ?? {
-                component: MasterScaffold,
-                schema: masterCompositionSchema,
-              };
+              const binding = MASTER_BINDINGS[master.masterId];
+              if (!binding) {
+                throw new Error(
+                  `Missing composition binding for masterId "${master.masterId}"`
+                );
+              }
 
               return (
                 <Composition
