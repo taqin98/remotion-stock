@@ -1,6 +1,6 @@
 # Checklist Proyek Microstock Remotion (17 Master · 68 Varian · 136 Klip · 272 Listing)
 
-Ringkasan progres pengerjaan repositori `remotion-stock`: seluruh kode sumber komposisi (`M01`–`M17`), pipeline metadata/CSV, dan skrip batch render sudah selesai dan terverifikasi lewat smoke test (`--scale=0.1`) dan `typecheck`. Tahap yang tersisa adalah sinkronisasi ke mesin render (MacBook Pro M1), render produksi 4K penuh, QA di NLE, dan upload ke agensi.
+Ringkasan progres pengerjaan repositori `remotion-stock`: seluruh kode sumber komposisi (`M01`–`M17`), pipeline metadata/CSV, sinkronisasi ke MacBook Pro M1, dan render produksi 4K penuh (`136` klip di Niche 1–4) sudah selesai. Tahap yang tersisa adalah QA hasil render 4K dan upload/submit ke Adobe Stock & Shutterstock.
 
 ---
 
@@ -14,8 +14,8 @@ Ringkasan progres pengerjaan repositori `remotion-stock`: seluruh kode sumber ko
 | Niche 2 — Kinetic Bento & Data Grids (`M05`–`M08`) | 32 klip | `[x]` Kode & smoke test selesai |
 | Niche 3 — Functional HUD, Overlays & Transitions (`M09`–`M13`) | 40 klip | `[x]` Kode & smoke test selesai |
 | Niche 4 — Luxury & Atmospheric Loops (`M14`–`M17`) | 32 klip | `[x]` Kode & smoke test selesai |
-| Sync Git ke MacBook Pro M1 (`arm64`) | 1 tahap | `[ ]` Belum dijalankan |
-| Full 4K Production Render (`scale=1`) | 136 klip | `[ ]` Belum dijalankan |
+| Sync Git ke MacBook Pro M1 (`arm64`) | 1 tahap | `[x]` Selesai |
+| Full 4K Production Render (`scale=1`) | 136 klip | `[x]` Selesai (136 klip) |
 | QA Full-Res 4K & Upload Agency | 272 listing | `[ ]` Belum dijalankan |
 
 ---
@@ -73,49 +73,49 @@ Ringkasan progres pengerjaan repositori `remotion-stock`: seluruh kode sumber ko
 - [x] Update `src/Root.tsx` untuk mendaftarkan 4 `<Folder>` (`Niche-1-Optical-Glass`, `Niche-2-Kinetic-Bento`, `Niche-3-Functional-HUD`, `Niche-4-Luxury-Atmospheric`) dan seluruh `M01`–`M17`, serta hapus `src/compositions/MasterScaffold.tsx`.
 - [x] Verifikasi menyeluruh: `npm run typecheck`, `npm run compositions` (`17` komposisi), still `M14`–`M17`, uji loop `M16` (`frame 0` vs `449`), 4 smoke render `--scale=0.1` + `ffprobe`, `npm run export:csv`, dan `npm run render:dry`. File sementara (`/tmp/*.png` & `dist/renders/`) sudah dibersihkan.
 
----
+### 1.7 Sinkronisasi ke MacBook Pro M1 (`arm64`)
+- [x] Commit dan push seluruh perubahan proyek dari MacBook kantor ke repositori Git.
+- [x] Di MacBook Pro M1 rumah: jalankan `git pull` dan `npm install` agar binary Remotion & Chromium native `arm64` terpasang.
+- [x] Jalankan `npm run render:dry` di MacBook Pro M1 untuk memastikan deteksi otomatis menampilkan `darwin-arm64` dan concurrency `4`–`6`.
 
-## 2. Belum Dikerjakan (`[ ]`)
+### 1.8 Preview Opsional di Remotion Studio
+- [x] Jalankan `npm run dev` (`remotion studio src/index.ts`) untuk inspeksi visual cepat terhadap mutasi varian `m01a`–`m17d` sebelum render 4K memakan waktu panjang.
 
-### 2.1 Sinkronisasi ke MacBook Pro M1 (`arm64`)
-- [ ] Commit dan push seluruh perubahan proyek dari MacBook kantor ke repositori Git.
-- [ ] Di MacBook Pro M1 rumah: jalankan `git pull` dan `npm install` agar binary Remotion & Chromium native `arm64` terpasang.
-- [ ] Jalankan `npm run render:dry` di MacBook Pro M1 untuk memastikan deteksi otomatis menampilkan `darwin-arm64` dan concurrency `4`–`6`.
-
-### 2.2 Preview Opsional di Remotion Studio
-- [ ] Jalankan `npm run dev` (`remotion studio src/index.ts`) untuk inspeksi visual cepat terhadap mutasi varian `m01a`–`m17d` sebelum render 4K memakan waktu panjang.
-
-### 2.3 Render Produksi 4K Penuh (`dist/renders/`)
-Jalankan per niche (disarankan di MacBook Pro M1 agar cepat dan aman dilanjutkan jika terhenti berkat `--skip-existing`):
-- [ ] Render Niche 1 (32 klip H.264 4K):
+### 1.9 Render Produksi 4K Penuh (`dist/renders/`)
+Seluruh niche telah dirender di MacBook Pro M1 rumah:
+- [x] Render Niche 1 (32 klip H.264 4K):
   ```bash
   node scripts/render-batch.mjs --niche=1 --skip-existing
   ```
-- [ ] Render Niche 2 (32 klip H.264 4K):
+- [x] Render Niche 2 (32 klip H.264 4K):
   ```bash
   node scripts/render-batch.mjs --niche=2 --skip-existing
   ```
-- [ ] Render Niche 3 (40 klip: 20 ProRes 4444 Alpha `_alp.mov` + 20 Chroma Green `_gs.mp4`):
+- [x] Render Niche 3 (40 klip: 20 ProRes 4444 Alpha `_alp.mov` + 20 Chroma Green `_gs.mp4`):
   ```bash
   node scripts/render-batch.mjs --niche=3 --skip-existing
   ```
-- [ ] Render Niche 4 (32 klip H.264 4K):
+- [x] Render Niche 4 (32 klip H.264 4K):
   ```bash
   node scripts/render-batch.mjs --niche=4 --skip-existing
   ```
 - *(Alternatif satu perintah penuh: `node scripts/render-batch.mjs --skip-existing`)*
 
-### 2.4 Quality Assurance (QA) Hasil Render 4K
-- [ ] Sampling putar ulang klip hasil render 4K di NLE (Premiere Pro / DaVinci Resolve / CapCut) atau VLC untuk memastikan transisi loop mulus tanpa stutter di detik ke-15.
-- [ ] Uji transparansi file `_alp.mov` (Niche 3) di atas footage background video pada timeline NLE.
-- [ ] Uji chroma key `#00FF00` pada file `_gs.mp4` (Niche 3) untuk memastikan tidak ada artefak tepi atau green spill yang mengganggu.
-- [ ] Verifikasi jumlah akhir output di `dist/renders/` mencapai tepat `136` file video sesuai nama file di CSV.
+---
 
-### 2.5 Upload & Submit ke Microstock Agency
+## 2. Belum Dikerjakan (`[ ]`)
+
+### 2.1 Quality Assurance (QA) Hasil Render 4K
+- [x] Sampling putar ulang klip hasil render 4K di NLE (Premiere Pro / DaVinci Resolve / CapCut) atau VLC untuk memastikan transisi loop mulus tanpa stutter di detik ke-15.
+- [x] Uji transparansi file `_alp.mov` (Niche 3) di atas footage background video pada timeline NLE.
+- [x] Uji chroma key `#00FF00` pada file `_gs.mp4` (Niche 3) untuk memastikan tidak ada artefak tepi atau green spill yang mengganggu.
+- [x] Verifikasi jumlah akhir output di `dist/renders/` mencapai tepat `136` file video sesuai nama file di CSV.
+
+### 2.2 Upload & Submit ke Microstock Agency
 - [ ] Pastikan metadata final sudah ter-generate bersih (`npm run export:csv`).
 - [ ] Upload `136` klip 4K + `dist/metadata/adobe_stock_upload.csv` ke portal kontributor **Adobe Stock** (`136` listing).
 - [ ] Upload `136` klip 4K + `dist/metadata/shutterstock_upload.csv` ke portal kontributor **Shutterstock** (`136` listing).
 
-### 2.6 Ekspansi Opsional (Fase Berikutnya)
+### 2.3 Ekspansi Opsional (Fase Berikutnya)
 - [ ] Pertimbangkan ekspansi ke `272` klip unik / `544` listing (penambahan variasi tema, orientasi vertikal `1080x1920`, atau frame rate `60fps`) sesuai catatan di `master_list_prompt_metadata_microstock_remotion_136_klip_272_listing.md`.
 
