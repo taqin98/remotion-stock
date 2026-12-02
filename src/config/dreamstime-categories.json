@@ -1,0 +1,35 @@
+{
+  "licenseDefaults": {
+    "free": 0,
+    "wEl": 1,
+    "pEl": 0,
+    "srEl": 0,
+    "srPrice": "",
+    "editorial": 0,
+    "mrDocIds": "",
+    "prDocs": ""
+  },
+  "shutterstockCategoryToDreamstimeId": {
+    "Backgrounds/Textures": null,
+    "Business/Finance": null,
+    "Technology": null,
+    "Arts": null,
+    "Industrial": null,
+    "Buildings/Landmarks": null,
+    "Signs/Symbols": null,
+    "Transportation": null,
+    "Nature": null,
+    "Objects": null,
+    "Science": null
+  },
+  "adobeCategoryToDreamstimeId": {
+    "Graphic Resources": null,
+    "Technology": null,
+    "States of Mind": null,
+    "Business": null,
+    "Buildings and Architecture": null,
+    "Science": null,
+    "The Environment": null
+  },
+  "masterOverrides": {}
+}
